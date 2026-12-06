@@ -102,6 +102,7 @@ const STATUS_CLASS = {
   'closed':    'badge'
 };
 
+const EDAD_LABELS = { '18_19':'18–19 años', '20_29':'20–29 años', '30_39':'30–39 años', '40_49':'40–49 años', '50_59':'50–59 años', '60_mas':'60 años o más' };
 const ASIENTOS_LABELS = { sentados:'Todos sentados', mixto:'Algunos sentados, otros de pie', de_pie:'Todos de pie' };
 const FORMULA_LABELS = {
   'bebidas':'Solo bebidas · desde 20 EUR/pers.',
@@ -152,6 +153,7 @@ async function loadDemands() {
       formula: row.formula || ((row.admin_notes || '').match(/Fórmula: ([a-z]+)/) || [])[1] || null,
       asientos: ((row.admin_notes || '').match(/Asientos: ([a-z_]+)/) || [])[1] || null,
       tarta: /Tarta: si/.test(row.admin_notes || ''),
+      edad: ((row.admin_notes || '').match(/Edad media: ([0-9a-z_]+)/) || [])[1] || null,
       event: row.ocasion || row.tipo_evento || null,
       status: STATUS_SUPA_TO_PROTO[row.status] || 'new',
       raw_status: row.status,

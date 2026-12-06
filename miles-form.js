@@ -57,7 +57,7 @@
       privacy_consent: !!fd.get('privacy_consent'),
       marketing_consent: !!fd.get('marketing_consent'),
       status: 'nueva',
-      admin_notes: 'Formulario de contacto (home ' + idioma.toUpperCase() + ') · Ref web: ' + solRef + ' · tipo: ' + (fd.get('type') || '-') + (utm.click ? ' · ' + utm.click : ''),
+      admin_notes: 'Formulario de contacto (home ' + idioma.toUpperCase() + ') · Ref web: ' + solRef + ' · tipo: ' + (fd.get('type') || '-') + (fd.get('edad_media') ? ' · Edad media: ' + fd.get('edad_media') : '') + (utm.click ? ' · ' + utm.click : ''),
       user_agent: navigator.userAgent.substring(0, 500),
       utm_source: utm.utm_source,
       utm_medium: utm.utm_medium,
@@ -69,7 +69,7 @@
 
     // Grupo : 10–30 max côté serveur → au-delà, on classe en privatisation totale
     if (payload.tipo === 'grupo' && payload.num_personas > 30) payload.tipo = 'privatizacion_total';
-    if (!payload.nombre || !payload.email || !payload.fecha || !payload.num_personas || !payload.privacy_consent || !payload.como_conociste || !payload.telefono || payload.telefono.replace(/\D/g, '').length < 8) {
+    if (!payload.nombre || !payload.email || !payload.fecha || !payload.num_personas || !payload.privacy_consent || !payload.como_conociste || !fd.get('edad_media') || !payload.telefono || payload.telefono.replace(/\D/g, '').length < 8) {
       return Promise.resolve({ ok: false, error: 'missing' });
     }
 
